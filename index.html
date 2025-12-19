@@ -9,13 +9,13 @@
 <body>
     <h1>Rock Paper Scissors</h1>
     <div class="choices">
-        <div class="choice">
-            <img src="images/paper.jpeg">
-        </div>
-        <div class="choice">
+        <div class="choice" id="rock">
             <img src="images/rock.jpeg">
         </div>
-        <div class="choice">
+        <div class="choice" id="paper">
+            <img src="images/paper.jpeg">
+        </div>
+        <div class="choice" id="scissors">
             <img src="images/scissors.jpeg">
         </div>
     </div>
@@ -24,10 +24,15 @@
         <div class="score-body">
             <h2>Score</h2>
             <div class="score-board">
-                <p>You: </p>
-                <p>Computer: </p>
+                <p id="userScore">You: 0</p>
+                <p id="computerScore">Computer: 0</p>
+                <p id="drawScore">Draw: 0</p>
             </div>
         </div>
+    </div>
+
+    <div class="msg-container">
+        <div id="msg">Play your move</div>
     </div>
     
     <script src="app.js"></script>
