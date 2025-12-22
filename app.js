@@ -1,20 +1,27 @@
 let userScore = 0;
 let computerScore = 0;
+let drawCount = 0;
 
 let choices = document.querySelectorAll(".choice");
 let userScoreMsg = document.querySelector("#userScore");
 let comScoreMsg = document.querySelector("#computerScore");
+let drawScoreMsg = document.querySelector("#drawScore");
 
 const showWinner = (userWin) => {
-    if(userWin){
+    if(userWin === true){
         console.log("you Win");
         userScore++;
-    }else{
+    }else if(userWin === false){
         console.log("computer win");
         computerScore++;
+    }else{
+        console.log("draw Game");
+        drawCount++;
     }
+
     userScoreMsg.innerText = `You: ${userScore}`;
     comScoreMsg.innerText = `Computer: ${computerScore}`;
+    drawScoreMsg.innerText = `Draw: ${drawCount}`;
 }
 
 const playGame = (userChoice) => {
@@ -23,7 +30,8 @@ const playGame = (userChoice) => {
     console.log("Computer: ", comChoice);
 
     if(userChoice === comChoice){
-        drawGame();
+        userWin = 0;
+        showWinner(userWin);
     }else{
         let userWin = true;
         if(userChoice === "rock"){
@@ -43,10 +51,6 @@ choices.forEach((choice) => {
         playGame(userChoice);
     });
 });
-
-let drawGame = () => {
-    console.log("draw Game");
-}
 
 let randomChoice = () => {
     const options = ["rock", "paper", "scissors"];
