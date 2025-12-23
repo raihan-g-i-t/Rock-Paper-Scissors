@@ -3,20 +3,24 @@ let computerScore = 0;
 let drawCount = 0;
 
 let choices = document.querySelectorAll(".choice");
+let msg = document.querySelector("#msg");
 let userScoreMsg = document.querySelector("#userScore");
 let comScoreMsg = document.querySelector("#computerScore");
 let drawScoreMsg = document.querySelector("#drawScore");
 
-const showWinner = (userWin) => {
+const showWinner = (userWin, userChoice, comChoice) => {
     if(userWin === true){
-        console.log("you Win");
         userScore++;
+        msg.innerText = `You Win! You choose ${userChoice}, Computer choose ${comChoice}`;
+        msg.style.backgroundColor = "green";
     }else if(userWin === false){
-        console.log("computer win");
         computerScore++;
+        msg.innerText = `Computer Win, Computer choose ${comChoice}, You choose ${userChoice}`;
+        msg.style.backgroundColor = "red";
     }else{
-        console.log("draw Game");
         drawCount++;
+        msg.innerText = `Draw Game! Both choose ${userChoice}`;
+        msg.style.backgroundColor = "blue";
     }
 
     userScoreMsg.innerText = `You: ${userScore}`;
@@ -25,13 +29,11 @@ const showWinner = (userWin) => {
 }
 
 const playGame = (userChoice) => {
-    console.log("user: ", userChoice);
     const comChoice = randomChoice();
-    console.log("Computer: ", comChoice);
 
     if(userChoice === comChoice){
         userWin = 0;
-        showWinner(userWin);
+        showWinner(userWin, userChoice, comChoice);
     }else{
         let userWin = true;
         if(userChoice === "rock"){
@@ -41,7 +43,7 @@ const playGame = (userChoice) => {
         }else{
             userWin = comChoice === "rock" ? false : true;
         }
-        showWinner(userWin);
+        showWinner(userWin, userChoice, comChoice);
     }
 }
 
